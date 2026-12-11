@@ -1,7 +1,7 @@
-import {defineConfig, globalIgnores} from 'eslint-define-config';
+import {defineConfig, globalIgnores} from 'eslint/config';
 import reactDom from 'eslint-plugin-react-dom';
 import reactX from 'eslint-plugin-react-x';
-import tseslint from 'typescript-eslint/eslint-plugin';
+import tseslint from 'typescript-eslint';
 
 export default defineConfig([
 	globalIgnores(['dist']),

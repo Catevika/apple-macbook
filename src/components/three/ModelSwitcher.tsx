@@ -2,7 +2,7 @@ import {useGSAP} from '@gsap/react';
 import {PresentationControls} from '@react-three/drei';
 import gsap from 'gsap';
 import {useRef} from 'react';
-import type {Group, Mesh} from 'three';
+import type {Group, Material, Object3D} from 'three';
 import type {ControlsConfig, ModelSwitcherProps} from '../../types';
 import MacbookModel14 from '../models/Macbook-14';
 import MacbookModel16 from '../models/Macbook-16';
@@ -10,20 +10,28 @@ import MacbookModel16 from '../models/Macbook-16';
 const ANIMATION_DURATION = 1;
 const OFFSET_DISTANCE = 5;
 
+type MeshLike = Object3D & {
+	isMesh: true;
+	material: Material;
+};
+
+const isMeshLike = (object: Object3D): object is MeshLike =>
+	'isMesh' in object &&
+	object.isMesh === true &&
+	'material' in object &&
+	!Array.isArray(object.material);
+
 const fadeMeshes = (group: Group | null, opacity: number) => {
 	if (!group) return;
 
 	group.traverse((child) => {
-		if ((child as Mesh).isMesh) {
-			const mesh = child as Mesh;
-			if (mesh.material && 'opacity' in mesh.material) {
-				mesh.material.transparent = true;
-				gsap.to(mesh.material, {
-					opacity,
-					duration: ANIMATION_DURATION,
-				});
-			}
-		}
+		if (!isMeshLike(child)) return;
+
+		child.material.transparent = true;
+		gsap.to(child.material, {
+			opacity,
+			duration: ANIMATION_DURATION,
+		});
 	});
 };
 

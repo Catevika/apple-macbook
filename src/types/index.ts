@@ -1,4 +1,4 @@
-export type MacbookStore = {
+export interface MacbookStore {
 	color: string;
 	setColor: (color: string) => void;
 	scale: number;
@@ -6,21 +6,21 @@ export type MacbookStore = {
 	texture: string;
 	setTexture: (texture: string) => void;
 	reset: () => void;
-};
+}
 
-export type ProductViewerProps = {
+export interface ProductViewerProps {
 	color: string;
 	setColor: (color: string) => void;
 	scale: number;
 	setScale: (scale: number) => void;
-};
+}
 
-export type ModelSwitcherProps = {
+export interface ModelSwitcherProps {
 	scale: number;
 	isMobile: boolean;
-};
+}
 
-export type ControlsConfig = {
+export interface ControlsConfig {
 	snap: boolean;
 	speed: number;
 	zoom: number;
@@ -31,17 +31,17 @@ export type ControlsConfig = {
 		tension: number;
 		friction: number;
 	};
-};
+}
 
-export type ImagePosition = {
+export interface ImagePosition {
 	id: string;
 	left?: number;
 	right?: number;
 	bottom?: number;
 	transform?: string;
-};
+}
 
-export type FooterLinkProps = {
+export interface FooterLinkProps {
 	label: string;
 	link: string;
-};
+}

@@ -9,8 +9,8 @@ const Navbar = () => {
 					alt='Apple logo'
 				/>
 				<ul>
-					{navLinks.map(({label}, index) => (
-						<li key={index}>
+					{navLinks.map(({label}) => (
+						<li key={label}>
 							<a href={label}>{label}</a>
 						</li>
 					))}

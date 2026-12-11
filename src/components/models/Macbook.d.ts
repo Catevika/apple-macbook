@@ -1,9 +1,9 @@
 import type {JSX} from 'react';
 
-type MacbookModelProps = {
+interface MacbookModelProps {
 	position: [number, number, number];
 	scale: number;
-};
+}
 
 declare module './Macbook' {
 	const MacbookModel: (props: MacbookModelProps) => JSX.Element;

@@ -1,16 +1,19 @@
 import {useGSAP} from '@gsap/react';
 import {gsap} from 'gsap';
-import {useRef, type RefObject} from 'react';
+import {useRef} from 'react';
 import {useMediaQuery} from 'react-responsive';
 import {
 	performanceImages,
 	performanceImgPositions,
 } from '../constants/index.js';
-import type {ImagePosition} from '../types/index.js';
+
+type PerformancePosition = (typeof performanceImgPositions)[number] & {
+	transform?: string;
+};
 
 const Performance = () => {
 	const isMobile: boolean = useMediaQuery({query: '(max-width: 1024px)'});
-	const sectionRef: RefObject<null> = useRef(null);
+	const sectionRef = useRef<HTMLElement>(null);
 
 	useGSAP(
 		() => {
@@ -50,15 +53,17 @@ const Performance = () => {
 			});
 
 			// Position Each Performance Image
-			performanceImgPositions.forEach((item: ImagePosition) => {
+			const positions: PerformancePosition[] = performanceImgPositions;
+
+			positions.forEach((item) => {
 				if (item.id === 'p5') return;
 
-				const selector: string = `.${item.id}`;
-				const vars: Record<string, any> = {};
+				const selector = `.${item.id}`;
+				const vars: gsap.TweenVars = {};
 
-				if (typeof item.left === 'number') vars.left = `${item.left}%`;
-				if (typeof item.right === 'number') vars.right = `${item.right}%`;
-				if (typeof item.bottom === 'number') vars.bottom = `${item.bottom}%`;
+				if (typeof item.left === 'number') vars.left = `${String(item.left)}%`;
+				if (typeof item.right === 'number') vars.right = `${String(item.right)}%`;
+				if (typeof item.bottom === 'number') vars.bottom = `${String(item.bottom)}%`;
 
 				if (item.transform) vars.transform = item.transform;
 

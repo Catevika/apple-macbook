@@ -24,14 +24,14 @@ const ProductViewer = () => {
 								'bg-neutral-300',
 								color === '#adb5bd' && 'active',
 							)}
-							onClick={() => setColor('#adb5bd')}
+							onClick={() => { setColor('#adb5bd'); }}
 						/>
 						<div
 							className={clsx(
 								'bg-neutral-900',
 								color === '#2e2c2e' && 'active',
 							)}
-							onClick={() => setColor('#2e2c2e')}
+							onClick={() => { setColor('#2e2c2e'); }}
 						/>
 					</div>
 					<div className='size-control'>
@@ -41,7 +41,7 @@ const ProductViewer = () => {
 									? 'bg-white text-black'
 									: 'bg-transparent text-white',
 							)}
-							onClick={() => setScale(0.06)}>
+							onClick={() => { setScale(0.06); }}>
 							<p>14"</p>
 						</div>
 						<div
@@ -50,7 +50,7 @@ const ProductViewer = () => {
 									? 'bg-white text-black'
 									: 'bg-transparent text-white',
 							)}
-							onClick={() => setScale(0.08)}>
+							onClick={() => { setScale(0.08); }}>
 							<p>16"</p>
 						</div>
 					</div>
